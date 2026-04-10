@@ -27,11 +27,30 @@
     <p class="school-tagline">Nurturing Minds, Building Futures — Pre-Primary to Class VIII</p>
     <p class="school-est">Affiliated &nbsp;|&nbsp; Est. 01/04/2001 &nbsp;|&nbsp; Uttar Pradesh</p>
   </div>
-  <div class="header-right">
-    <a href="#admission" class="admission-btn">Admission Open 2025–26</a>
-    <div class="contact-info">&#128222; <a href="tel:+917395011113">+91 7395 011 113</a> &nbsp;|&nbsp; &#9993; <a href="mailto:info@ramadeviems.edu.in">info@ramadeviems.edu.in</a></div>
+<div class="header-right">
+    <div class="header-actions">
+      <button class="news-toggle-btn" type="button" id="newsToggle" aria-expanded="false" aria-controls="newsPanel">News &amp; Events</button>
+      <a href="#admission" class="admission-btn">Admission Open 2025–26</a>
+    </div>
+    <div class="contact-info">&#128222; <a href="tel:+917395011113">+91 7395 011 113</a> &nbsp;|&nbsp; &#9993; <a href="mailto:Ramadevi.e.m.school.mirzapur@gmail.com">Ramadevi.e.m.school.mirzapur@gmail.com</a></div>
   </div>
 </header>
+
+<div class="news-overlay" id="newsOverlay" hidden></div>
+<aside class="news-drawer" id="newsPanel" aria-hidden="true">
+  <div class="news-drawer-header">
+    <div>
+      <p class="news-drawer-kicker">Latest Updates</p>
+      <h3>News &amp; Events</h3>
+    </div>
+    <button class="news-close-btn" type="button" id="newsClose" aria-label="Close news panel">&times;</button>
+  </div>
+  <div class="news-maintenance">
+    <div class="news-maintenance-badge">Notice</div>
+    <h4>News Section Under Maintenance</h4>
+    <p>We are updating our latest school announcements and event details. Please check back soon for fresh updates.</p>
+  </div>
+</aside>
 
 <!-- NAVIGATION -->
 <nav class="navbar">
@@ -46,7 +65,6 @@
     <a href="#classes">Academics</a>
     <a href="#facilities">Facilities</a>
     <a href="#activities">Activities</a>
-    <a href="#news">News &amp; Events</a>
     <a href="#admission">Admission</a>
     <a href="#gallery">Gallery</a>
     <a href="#contact">Contact</a>
@@ -281,7 +299,7 @@
 </section>
 
 <!-- NEWS & EVENTS -->
-<section class="section" id="news">
+<section class="section news-inline-section" id="news" hidden aria-hidden="true">
   <div class="container">
     <div class="sec-header">
       <h2>News &amp; Events</h2>
@@ -444,7 +462,7 @@
           <div class="contact-icon">&#9993;</div>
           <div class="contact-text">
             <strong>Email</strong>
-            <span><a href="mailto:info@ramadeviems.edu.in">info@ramadeviems.edu.in</a></span>
+            <span><a href="mailto:Ramadevi.e.m.school.mirzapur@gmail.com">Ramadevi.e.m.school.mirzapur@gmail.com</a></span>
           </div>
         </div>
         <div class="contact-item">
@@ -474,13 +492,17 @@
       <div class="contact-form-box">
         <h3>Send an Enquiry</h3>
         <form id="contactForm">
+          <input type="hidden" name="access_key" value="e26d468b-9423-48c6-a06b-ed8f984b8f0c">
+          <input type="hidden" name="subject" value="New Admission Enquiry - Rama Devi School">
+          <input type="hidden" name="from_name" value="Rama Devi School Website">
+          <input type="checkbox" name="botcheck" class="form-botcheck" tabindex="-1" autocomplete="off">
           <div class="form-row">
             <label for="parentName">Parent / Guardian Name *</label>
-            <input type="text" id="parentName" name="parentName" placeholder="Your full name" required>
+            <input type="text" id="parentName" name="parent_name" placeholder="Your full name" required>
           </div>
           <div class="form-row">
             <label for="mobile">Mobile Number *</label>
-            <input type="tel" id="mobile" name="mobile" placeholder="+91 98765 43210" required>
+            <input type="tel" id="mobile" name="mobile_number" placeholder="+91 98765 43210" required>
           </div>
           <div class="form-row">
             <label for="email">Email Address</label>
@@ -488,11 +510,11 @@
           </div>
           <div class="form-row">
             <label for="studentName">Student's Name *</label>
-            <input type="text" id="studentName" name="studentName" placeholder="Student's full name" required>
+            <input type="text" id="studentName" name="student_name" placeholder="Student's full name" required>
           </div>
           <div class="form-row">
             <label for="classApplying">Class Applying For *</label>
-            <select id="classApplying" name="classApplying" required>
+            <select id="classApplying" name="class_applying_for" required>
               <option value="">-- Select Class --</option>
               <option>Pre-Nursery</option>
               <option>Nursery</option>
@@ -514,6 +536,7 @@
           </div>
           <button type="submit" class="form-submit">Submit Enquiry</button>
           <div class="form-success" id="formSuccess">&#10003; Thank you! We will contact you shortly.</div>
+          <div class="form-error" id="formError"></div>
         </form>
       </div>
     </div>
@@ -545,7 +568,6 @@
             <li><a href="#classes">Academics</a></li>
             <li><a href="#facilities">Facilities</a></li>
             <li><a href="#admission">Admissions</a></li>
-            <li><a href="#news">News &amp; Events</a></li>
             <li><a href="#gallery">Gallery</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -556,11 +578,7 @@
             <li><a href="#">Pre-Primary Wing</a></li>
             <li><a href="#">Primary Classes (I–V)</a></li>
             <li><a href="#">Middle Classes (VI–VIII)</a></li>
-            <li><a href="#">Curriculum Overview</a></li>
-            <li><a href="#">Examination Schedule</a></li>
-            <li><a href="#">Fee Structure</a></li>
-            <li><a href="#">Holiday List</a></li>
-            <li><a href="#">TC / Results</a></li>
+            
           </ul>
         </div>
         <div class="footer-col">
@@ -568,7 +586,7 @@
           <ul class="footer-contact-list">
             <li>&#128205; Rama Devi School,<br>Kishun Prasad Gali, Basnai Bazar,<br>Mirzapur, 231001, Uttar Pradesh</li>
             <li>&#128222; <a href="tel:+917395011113">+91 7395 011 113</a></li>
-            <li>&#9993; <a href="mailto:info@ramadeviems.edu.in">info@ramadeviems.edu.in</a></li>
+            <li>&#9993; <a href="mailto:Ramadevi.e.m.school.mirzapur@gmail.com">Ramadevi.e.m.school.mirzapur@gmail.com</a></li>
             <li>&#128336; Mon–Sat: 8AM–2:30PM</li>
             <li>&#128197; Est. 01/04/2001</li>
           </ul>

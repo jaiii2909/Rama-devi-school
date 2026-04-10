@@ -15,6 +15,10 @@ body {
   overflow-x: hidden;
 }
 
+body.news-open {
+  overflow: hidden;
+}
+
 a { text-decoration: none; color: inherit; }
 img { max-width: 100%; display: block; }
 ul { list-style: none; }
@@ -130,6 +134,14 @@ ul { list-style: none; }
   text-align: right;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
 .admission-btn {
   display: inline-block;
   background: var(--red);
@@ -143,6 +155,25 @@ ul { list-style: none; }
 }
 .admission-btn:hover { background: #b71c1c; transform: translateY(-1px); }
 
+.news-toggle-btn {
+  border: 1px solid rgba(26,35,126,0.16);
+  background: var(--navy-light);
+  color: var(--navy);
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+
+.news-toggle-btn:hover {
+  background: var(--navy);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
 .contact-info {
   font-size: 11.5px;
   color: var(--text-muted);
@@ -150,6 +181,107 @@ ul { list-style: none; }
 
 .contact-info a {
   color: inherit;
+}
+
+.news-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 10, 32, 0.48);
+  z-index: 310;
+}
+
+.news-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(460px, 100%);
+  height: 100vh;
+  background: #f8f9ff;
+  z-index: 320;
+  box-shadow: -18px 0 40px rgba(0,0,0,0.18);
+  transform: translateX(100%);
+  transition: transform 0.28s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.news-drawer.open {
+  transform: translateX(0);
+}
+
+.news-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 22px 18px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.news-drawer-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.news-drawer-header h3 {
+  font-family: 'Merriweather', serif;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.news-close-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.news-maintenance {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 28px 24px;
+  text-align: left;
+}
+
+.news-maintenance-badge {
+  display: inline-block;
+  background: var(--red-light);
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.news-maintenance h4 {
+  font-family: 'Merriweather', serif;
+  font-size: 26px;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.news-maintenance p {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.8;
+  max-width: 320px;
 }
 
 /* ============================================
@@ -756,6 +888,13 @@ blockquote {
   gap: 22px;
 }
 
+.news-drawer-grid {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 20px 20px 28px;
+  overflow-y: auto;
+}
+
 .news-card {
   background: #fff;
   border-radius: 12px;
@@ -1051,6 +1190,11 @@ blockquote {
 }
 .form-submit:hover { background: var(--navy-dark); }
 
+.form-submit:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
 .form-success {
   display: none;
   background: var(--green-light);
@@ -1061,6 +1205,22 @@ blockquote {
   border-radius: 7px;
   margin-top: 12px;
   text-align: center;
+}
+
+.form-error {
+  display: none;
+  background: var(--red-light);
+  color: var(--red);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 7px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.form-botcheck {
+  display: none;
 }
 
 /* ============================================
@@ -1198,6 +1358,10 @@ footer { background: #0d1333; color: #fff; }
     margin-left: 0;
     text-align: left;
   }
+  .header-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
   .hero {
     padding: 60px 20px 52px;
   }
@@ -1264,6 +1428,13 @@ footer { background: #0d1333; color: #fff; }
   .admission-btn {
     width: 100%;
     text-align: center;
+  }
+  .header-actions {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .news-toggle-btn {
+    width: 100%;
   }
   .nav-toggle {
     display: flex;

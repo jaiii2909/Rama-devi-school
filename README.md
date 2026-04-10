@@ -28,7 +28,7 @@ Search for and replace the following in `index.html`:
 | Placeholder              | Replace With                            |
 |--------------------------|-----------------------------------------|
 | `+91-XXXXXXXXXX`         | Actual school phone number              |
-| `info@ramadeviems.edu.in`| Actual school email address             |
+| `Ramadevi.e.m.school.mirzapur@gmail.com`| Actual school email address             |
 | `[Your Full Address]`    | Complete school address                 |
 | `Uttar Pradesh`          | Exact district/city if different        |
 | `Principal`              | Principal's actual name                 |
